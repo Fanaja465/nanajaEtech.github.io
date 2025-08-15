@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Design Example</title>
+    <link rel="stylesheet" href="style.css">
+    <style type="text/css" media="all">
+        /* Base styles (Mobile-first approach) */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: #333;
+}
+
+header {
+     background: blue;
+    color: #fff;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav .nav-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: none; /* Hidden on mobile */
+    flex-direction: column;
+    width: 100%;
+}
+
+nav .nav-menu.active {
+    display: flex;
+}
+
+nav .nav-menu li a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid #555;
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.hero {
+    background: #f4f4f4;
+    text-align: center;
+    padding: 4rem 1rem;
+}
+
+.cards {
+    padding: 2rem 1rem;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.card:hover {
+    background: blue;
+    border: 1px solid #ddd;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 10 52px 35px rgba(0,0,0,0.1);
+    font-size: 37px;
+    color : white;
+}
+
+
+footer {
+    background: blue;
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+}
+
+/* --- Media Queries for larger screens --- */
+@media (min-width: 768px) {
+    header {
+        padding: 1rem 2rem;
+        document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+
+    menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+});
+    }
+
+    .menu-toggle {
+        display: none; /* Hide toggle on larger screens */
+    }
+
+    nav .nav-menu {
+        display: flex; /* Show menu as a horizontal row */
+        flex-direction: row;
+        width: auto;
+    }
+
+    nav .nav-menu li a {
+        border-bottom: none;
+    }
+    
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Nanaja Etech</h1>
+        <nav>
+            <button class="menu-toggle">☰</button>
+            <ul class="nav-menu">
+                <li><a href="#" class="hhh">Home</a></li>
+                <li><a href="#" class="hhh">About</a></li>
+                <li><a href="#" class="hhh">Services</a></li>
+                <li><a href="#" class="hhh">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section class="hero">
+            <h2>Welcome to Nanaja Etech!</h2>
+            <p>Workspace for team</p>
+        </section>
+        
+        <section class="cards">
+            <div class="card">
+                <h3>Team 1</h3>
+                <p>Isahit Team</p>
+            </div>
+            <div class="card">
+                <h3>Team 2</h3>
+                <p>Team Clickworkers</p>
+            </div>
+            <div class="card">
+                <h3>Team 3</h3>
+                <p>Team Programmer</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Nanaja Etech</p>
+    </footer>
+
+    <script >
+        document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+
+    menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+});
+    </script>
+</body>
+</html>
